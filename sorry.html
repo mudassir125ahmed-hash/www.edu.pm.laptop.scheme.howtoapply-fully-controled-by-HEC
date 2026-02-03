@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>I'm Sorry</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(to right, #ffdde1, #ee9ca7);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      text-align: center;
+    }
+
+    .container {
+      background: white;
+      padding: 30px;
+      border-radius: 15px;
+      width: 90%;
+      max-width: 400px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    }
+
+    h2 {
+      color: #333;
+    }
+
+    button {
+      padding: 10px 20px;
+      margin-top: 20px;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    .next {
+      background: #ff6f91;
+      color: white;
+    }
+
+    .yes {
+      background: #4CAF50;
+      color: white;
+      margin-right: 20px;
+    }
+
+    .no {
+      background: #f44336;
+      color: white;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container" id="content">
+  <h2>Once upon a time…</h2>
+  <p>Hum dono bohat khush thay 😊</p>
+  <button class="next" onclick="nextPage(1)">Next</button>
+</div>
+
+<script>
+  function nextPage(page) {
+    const content = document.getElementById("content");
+
+    if (page === 1) {
+      content.innerHTML = `
+        <h2>Mujh se ghalti ho gayi 😔</h2>
+        <p>Jo mujhe nahi karni chahiye thi</p>
+        <button class="next" onclick="nextPage(2)">Next</button>
+      `;
+    }
+
+    if (page === 2) {
+      content.innerHTML = `
+        <h2>Mujhe ehsaas hai</h2>
+        <p>Ke tumhein meri wajah se dukh hua 💔</p>
+        <button class="next" onclick="nextPage(3)">Next</button>
+      `;
+    }
+
+    if (page === 3) {
+      content.innerHTML = `
+        <h2>Kya tum mujhe maaf kar sakti ho? 🥺</h2>
+        <button class="yes" onclick="yesClicked()">Yes</button>
+        <button class="no" id="noBtn" onclick="noClicked()">No</button>
+      `;
+    }
+  }
+
+  function noClicked() {
+    const noBtn = document.getElementById("noBtn");
+    noBtn.innerText = "Please 🥺";
+  }
+
+  function yesClicked() {
+    const content = document.getElementById("content");
+    content.innerHTML = `
+      <h2>💖 Mujhe pata tha 💖</h2>
+      <p>Aap bohat achi ho<br>aur mujhe maaf kar do gi 🌸</p>
+    `;
+  }
+</script>
+
+</body>
+</html>
