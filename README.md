@@ -1,0 +1,1 @@
+# www.edu.pm.laptop.scheme.howtoapply-fully-controled-by-HEC
